@@ -1,14 +1,14 @@
-import { totalCarrito } from "../servicios/servicio-carrito.js";
-import {showToast} from "./notificaciones.js";
-import {formatPrice} from "../utiles/ayudantes.js";
+import { addToCart } from "../servicios/servicio-carrito.js";
+import { showToast } from "./notificaciones.js";
+import { formatPrice } from "../utiles/ayudantes.js";
 
-const container = document.getElementById("detalles-producto");
+const container = document.getElementById("container-productos");
 
 export function renderProducts(products) {
 
     if (!container) {
-        console.error("No se encontro el producto");
-    return;
+        console.error("No se encontro el contenedor");
+        return;
     }
 
     container.innerHTML = "";
@@ -18,47 +18,34 @@ export function renderProducts(products) {
         return;
     }
 
-    products.forEach(products => {
+    products.forEach(product => {
 
         const card = document.createElement("div");
         card.classList.add("product-card");
 
         card.innerHTML = `
-        <img src="${products.image}" alt="${products.description}">
-        <h3>${products.title}</h3>
-        <p>${formatPrice(products.price)}</p>
+        <img src="${product.image}" alt="${product.description}">
+        <h3>${product.title}</h3>
+        <p>${formatPrice(product.price)}</p>
 
         <div class="product-actions">
-            <a href="product.html?id=${products.id}">
+            <a href="product.html?id=${product.id}">
             Ver detalle
             </a>
 
-            <buttom data-id="${products.id}">
+            <button class="btn-add" data-id="${product.id}">
             Añadir al carrito
-            </buttom>
+            </button>
         </div>
         `;
-        const  buttom = card.querySelector("buttom");
 
-        buttom.addEventListener("clic", () => {
-            totalCarrito(products);
+        const addButton = card.querySelector(".btn-add");
+
+        addButton.addEventListener("click", () => {
+            addToCart(product);
             showToast("Producto añadido al carrito");
         });
 
         container.appendChild(card);
     });
-
-return card;
-
-}
-
-container.querySelector("btn-add").addEventListener("click", () => {
-    import ("../servicios/servicio-carrito.js").then(module => {
-        module.addToCart(product);
-        alert("producto añadido al carrito");
-    });
-});
-
-function formatPrice(price) {
-    return `${price.toFixed(2)} €`;
 }

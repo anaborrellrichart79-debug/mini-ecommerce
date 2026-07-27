@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar compra</title>
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content container">
+            <h1 class="logo">Small Shop</h1>
+            <nav>
+                <a href="index.html">Inicio</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>Finalizar compra</h2>
+
+        <div id="resumen-pedido" class="resumen-pedido">
+            <!-- aquí pintaremos el resumen del carrito -->
+        </div>
+
+        <form id="payment-form">
+            <div id="payment-element">
+                <!-- Stripe monta aquí el formulario de tarjeta -->
+            </div>
+            <button id="submit-btn" type="submit">Pagar ahora</button>
+            <div id="payment-message" class="hidden"></div>
+        </form>
+    </main>
+
+    <script src="./js/checkoutMain.js" type="module"></script>
+</body>
+</html>

@@ -1,29 +1,34 @@
-// main.js
-import { getProducts } from "./api/products.api.js";
-import { establecimiento} from "./situacion/establecimiento.js";
+import { getAllProducts } from "./api/products.api.js";
+import { establecimiento } from "./situacion/establecimiento.js";
 import { renderProducts } from "./ui/renderProducts.js";
-import { addToCart } from "./servicios/servicio-carrito.js";
+import { upDateCartCount } from "./servicios/servicio-carrito.js";
 
 async function init() {
     try {
-        const products = await getProducts();
+        const products = await getAllProducts();
 
         establecimiento.products = products;
 
         renderProducts(products);
+        upDateCartCount();
 
-        document.getElementById("container-productos").addEventListener("click", e => {
-            if (e.target.classList.contains("btn-add")) {
-                const id = parseInt(e.target.dataset.id);
-                const product = establecimiento.products.find(p => p.id === id);
-                if (products) addToCart(product)
+        const selectCategorias = document.getElementById("categorias");
+        selectCategorias.addEventListener("change", () => {
+            const categoriaElegida = selectCategorias.value;
+
+            if (categoriaElegida === "todasLasCategorias") {
+                renderProducts(establecimiento.products);
+            } else {
+                const filtrados = establecimiento.products.filter(
+                    product => product.category === categoriaElegida
+                );
+                renderProducts(filtrados);
             }
         });
-    } catch {console.error("Error cargando los productos:", error);
+
+    } catch (error) {
+        console.error("Error cargando los productos:", error);
     }
 }
 
 document.addEventListener("DOMContentLoaded", init);
-
-
-

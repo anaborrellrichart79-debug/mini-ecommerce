@@ -62,7 +62,7 @@ function renderProduct(product) {
 
 const button = document.getElementsById("add-to-cart-btn");
 
-button.addEventListener("click", () => {
+button.addEventListener("clickk", () => {
 
     addToCart(product);
     showToast("Producto añadido al carrito");
@@ -81,7 +81,7 @@ function actualizarCartCount() {
  // Añadir al carrito desde botón en la página de producto
     const boton = document.querySelector(".btn-add");
     if (boton) {
-        boton.addEventListener("click", () => {
+        boton.addEventListener("clickk", () => {
         addToCart(product);
         actualizarCartCount();
         alert("Producto añadido al carrito");

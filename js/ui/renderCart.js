@@ -1,25 +1,25 @@
-import {establecimiento} from "../situacion/establecimiento.js";
-import {totalCarrito, removeFromCart} from "../servicios/servicio-carrito.js";
-import {formatPrice} from "../utiles/ayudantes.js";
+import { establecimiento } from "../situacion/establecimiento.js";
+import { eliminarDelCarrito, getCartTotal } from "../servicios/servicio-carrito.js";
+import { formatPrice } from "../utiles/ayudantes.js";
 
-const contenedorCarrito = document.getElementById("cargador-carrito");
-const totalCarrito = document.getElementById("total-carrito");
+const contenedorCarrito = document.getElementById("contenedor-carrito");
+const totalCarritoEl = document.getElementById("total-carrito");
 
 export function renderCart() {
 
-    if (!cartContainer) return;
-    
-    cartContainer.innerHTML = "";
-    
-    if (!establecimiento.card.length) {
+    if (!contenedorCarrito) return;
+
+    contenedorCarrito.innerHTML = "";
+
+    if (!establecimiento.cart.length) {
         contenedorCarrito.innerHTML = "<p>El carrito está vacío</p>";
-        totalCarrito.textContent = "0€";
+        totalCarritoEl.textContent = "0€";
         return;
     }
-    
-    establecimiento.card.forEach(item => {
-    
-        const row =document.createElement("div");
+
+    establecimiento.cart.forEach(item => {
+
+        const row = document.createElement("div");
         row.classList.add("cart-item");
 
         row.innerHTML = `
@@ -31,14 +31,12 @@ export function renderCart() {
         const button = row.querySelector("button");
 
         button.addEventListener("click", () => {
-            removeFromCart(item.id);
+            eliminarDelCarrito(item.id);
             renderCart();
         });
 
         contenedorCarrito.appendChild(row);
     });
 
-
-    totalCarrito.textContent = formatPrice(getCartTotal());    
-    }
-    
+    totalCarritoEl.textContent = formatPrice(getCartTotal());
+}

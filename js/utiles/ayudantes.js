@@ -1,6 +1,6 @@
 
 // Formatear precio
-export function formatPrice() {
+export function formatPrice(price) {
     return `${price.toFixed(2)} €`;
 }
 
