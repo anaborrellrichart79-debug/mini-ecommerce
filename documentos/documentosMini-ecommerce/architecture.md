@@ -27,7 +27,7 @@ mini-ecommerce/
 ├── cart.html
 │
 ├── css/
-│ └── style.css
+│ └── style_pro.css
 │
 └── js/
 ├── main.js

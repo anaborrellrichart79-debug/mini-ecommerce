@@ -13,7 +13,7 @@ subgraph Frontend
     Product[product.html]
     Cart[cart.html]
     JS[js modules]
-    CSS[style.css]
+    CSS[style_pro.css]
 end
 
 subgraph Backend
