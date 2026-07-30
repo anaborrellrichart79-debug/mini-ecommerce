@@ -26,10 +26,13 @@ function renderCart() {
         row.classList.add("cart-item");
 
         row.innerHTML = `
-        <h4>${item.title}</h4>
-        <p>Precio:${formatPrice(item.price)}</p>
-        <p>Cantidad: ${item.quantity}</p>
-        <button data-id="${item.id}" class="remove-btn">Eliminar</button>
+        <img src="${item.image}" alt="${item.title}">
+        <div class="cart-info">
+            <h3>${item.title}</h3>
+            <p>Cantidad: ${item.quantity}</p>
+            <p class="cart-price">${formatPrice(item.price)}</p>
+        </div>
+        <button data-id="${item.id}" class="remove-btn btn-secondary">Eliminar</button>
         `;
 
         // Eliminar producto
@@ -56,8 +59,8 @@ function initCartPage() {
 
     if (checkoutBtn) {
         checkoutBtn.addEventListener("click", () => {
-        window.location.href = "checkout.html";
-});
+            window.location.href = "checkout.html";
+        });
     }
 }
 

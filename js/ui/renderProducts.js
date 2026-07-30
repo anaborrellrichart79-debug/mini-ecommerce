@@ -25,17 +25,19 @@ export function renderProducts(products) {
 
         card.innerHTML = `
         <img src="${product.image}" alt="${product.description}">
-        <h3>${product.title}</h3>
-        <p>${formatPrice(product.price)}</p>
+        <div class="product-info">
+            <h3>${product.title}</h3>
+            <p class="product-price">${formatPrice(product.price)}</p>
 
-        <div class="product-actions">
-            <a href="product.html?id=${product.id}">
-            Ver detalle
-            </a>
+            <div class="product-actions">
+                <a href="product.html?id=${product.id}" class="btn-secondary">
+                Ver detalle
+                </a>
 
-            <button class="btn-add" data-id="${product.id}">
-            Añadir al carrito
-            </button>
+                <button class="btn-add btn-primary" data-id="${product.id}">
+                Añadir al carrito
+                </button>
+            </div>
         </div>
         `;
 
